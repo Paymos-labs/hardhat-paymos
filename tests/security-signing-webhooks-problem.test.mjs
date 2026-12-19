@@ -317,26 +317,33 @@ describe("Unsigned GET /v1/time Transport Security", () => {
     );
 
     // LOW-5: Stalled streaming response body must cancel reader when timeoutMs fires.
+    // Keep a ref'd handle alive on Node 22 so node:test does not exit early while
+    // fetchServerTime's unref()'d abort timer is pending.
     let streamCancelled = false;
-    await assert.rejects(
-      () =>
-        fetchServerTime({
-          timeoutMs: 100,
-          fetchImpl: async () =>
-            new Response(
-              new ReadableStream({
-                start(controller) {
-                  controller.enqueue(new TextEncoder().encode('{"server_time":'));
-                },
-                cancel() {
-                  streamCancelled = true;
-                },
-              }),
-              { status: 200, headers: { "Content-Type": "application/json" } },
-            ),
-        }),
-      (err) => err instanceof PaymosTransportError && err.code === "timeout",
-    );
+    const keepAlive = setTimeout(() => {}, 5000);
+    try {
+      await assert.rejects(
+        () =>
+          fetchServerTime({
+            timeoutMs: 100,
+            fetchImpl: async () =>
+              new Response(
+                new ReadableStream({
+                  start(controller) {
+                    controller.enqueue(new TextEncoder().encode('{"server_time":'));
+                  },
+                  cancel() {
+                    streamCancelled = true;
+                  },
+                }),
+                { status: 200, headers: { "Content-Type": "application/json" } },
+              ),
+          }),
+        (err) => err instanceof PaymosTransportError && err.code === "timeout",
+      );
+    } finally {
+      clearTimeout(keepAlive);
+    }
     assert.equal(streamCancelled, true);
 
     await assert.rejects(
