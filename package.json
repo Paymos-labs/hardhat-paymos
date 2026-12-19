@@ -1,0 +1,72 @@
+{
+  "name": "@paymos/hardhat",
+  "version": "1.0.0",
+  "description": "Zero-runtime-dependency Hardhat 3 plugin for Paymos custodial crypto payment verification, offline webhook HMAC-SHA256 validation, server clock-skew checks, Hosted Checkout validation, and canonical EVM network metadata.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alex Volkov <alex@paymos.io>",
+  "homepage": "https://paymos.io/docs/server-sdks",
+  "repository": "https://github.com/Paymos-labs/hardhat-paymos",
+  "bugs": "https://github.com/Paymos-labs/hardhat-paymos/issues",
+  "keywords": [
+    "hardhat",
+    "hardhat3",
+    "hardhat-plugin",
+    "ethereum",
+    "evm",
+    "paymos",
+    "payments",
+    "stablecoins",
+    "webhooks",
+    "hmac"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./webhooks": {
+      "types": "./dist/core/webhooks.d.ts",
+      "import": "./dist/core/webhooks.js",
+      "default": "./dist/core/webhooks.js"
+    },
+    "./evm": {
+      "types": "./dist/core/evm.d.ts",
+      "import": "./dist/core/evm.js",
+      "default": "./dist/core/evm.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "peerDependencies": {
+    "hardhat": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "hardhat": "^3.0.0",
+    "typescript": "^5.8.2"
+  }
+}

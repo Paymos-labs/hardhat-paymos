@@ -1,0 +1,9 @@
+{
+  "name": "@paymos/hardhat",
+  "website": "https://paymos.io/docs/server-sdks",
+  "npmPackage": "@paymos/hardhat",
+  "author": "Paymos Labs",
+  "authorUrl": "https://github.com/Paymos-labs",
+  "description": "Zero-runtime-dependency Hardhat 3 plugin for Paymos custodial crypto payment integrations: offline constant-time X-Webhook-Signature verification, unsigned server clock-skew checks, strict Hosted Checkout URL validation, and canonical EVM mainnet metadata.",
+  "tags": ["payments", "stablecoins", "webhooks", "evm", "utilities"]
+}
