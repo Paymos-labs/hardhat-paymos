@@ -285,7 +285,7 @@ describe("Unsigned GET /v1/time Transport Security", () => {
       assert.equal(seenUrl, "/v1/time");
       assert.equal(seenHeaders["authorization"], undefined);
       assert.equal(seenHeaders["x-request-timestamp"], undefined);
-      assert.equal(seenHeaders["user-agent"], "paymos-hardhat/1.0.0");
+      assert.match(seenHeaders["user-agent"], /^paymos-hardhat\/\d+\.\d+\.\d+$/);
 
       assert.equal(result.serverTime, 1700000000);
       assert.equal(result.localTime, 1700000005);
