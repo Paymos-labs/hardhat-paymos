@@ -1,6 +1,6 @@
 {
   "name": "@paymos/hardhat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-runtime-dependency Hardhat 3 plugin for Paymos custodial crypto payment verification, offline webhook HMAC-SHA256 validation, server clock-skew checks, Hosted Checkout validation, and canonical EVM network metadata.",
   "type": "module",
   "license": "MIT",

@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+
+- fix(plugins): enable npm OIDC trusted publishing across 28 npm packages [release:patch]
+- ci(plugins): add npm OIDC publish workflows for 28 live npm packages
+
 ## [1.0.1] - 2027-01-01
 
 - fix(plugins): add missing CIs, restore 4 PyPI auto-triggers, harden 21 lockfile-less JS/TS workflows
